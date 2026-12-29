@@ -1,18 +1,18 @@
 class Solution {
 public:
-    int minEatingSpeed(vector<int>& piles, int h) {
-        int maxm=piles[0];
-        for(auto x : piles){
-            maxm=max(maxm,x);
-        }
-        int low=1; int high=maxm; int ans;
+    long long minEatingSpeed(vector<int>& piles, long long  h) {
+        int n=piles.size();
+        long long ans;
+        long long low=1;
+        long long high=1e9;
+        long long count=0;
         while(low<=high){
-            int mid=low+(high-low)/2;
-            long long currsum=0;
-            for(auto x : piles){
-                currsum+=(x+mid-1)/mid;
+            long long mid=low+(high-low)/2;
+            count=0;
+            for(int i=0;i<n;i++){
+                count+=(piles[i]+mid-1)/mid;
             }
-            if(currsum<=h){
+            if(count<=h){
                 ans=mid;
                 high=mid-1;
             }
@@ -22,4 +22,5 @@ public:
         }
         return ans;
     }
+    
 };
